@@ -99,10 +99,15 @@
   .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 16px; margin: 0 -4px; -webkit-overflow-scrolling: touch; }
   .shots img { flex: none; width: 220px; height: auto; border-radius: 22px; scroll-snap-align: start; border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(0,0,0,.18); background: var(--card); }
   @media (max-width: 640px) { .shots img { width: 62vw; } }
+  .home-link { max-width: 980px; margin: 0 auto; padding: 14px 20px 0; font-size: 15px; }
+  .home-link a { color: inherit; opacity: .8; text-decoration: none; }
+  .home-link a:hover, .home-link a:focus-visible { opacity: 1; text-decoration: underline; }
+  @media (max-width: 640px) { .home-link { padding: 12px 16px 0; } }
 </style>
 </head>
 <body>
 <header class="hero">
+  <nav class="home-link"><a href="../">← Andrew Gawn · all apps</a></nav>
   <div class="wrap">
     <img src="icon.png" alt="Lekky app icon: a glowing light bulb" width="168" height="168">
     <div>
@@ -184,7 +189,7 @@
   <section>
     <div class="wrap">
       <h2>Free, with an optional tip</h2>
-      <p class="lead">Lekky is free. If it helps you, you can leave a tip in the app; a tip is a thank-you and unlocks nothing. Lekky Pro, a separate app with extra features, is on the way.</p>
+      <p class="lead">Lekky is free. If it helps you, you can leave a tip in the app; a tip is a thank-you and unlocks nothing. <a href="../lekkypro/">Lekky Pro</a>, a separate paid app with extra features, is on the way.</p>
       <p>Questions, bugs or ideas? Email <a href="mailto:apps@andrewgawn.org">apps@andrewgawn.org</a>. I'm a solo developer and reply as soon as I can.</p>
     </div>
   </section>
