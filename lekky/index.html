@@ -4,140 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lekky: prepaid electricity, under control</title>
-<meta name="description" content="Lekky is an Android app for prepaid (pay-as-you-go) electricity meters: readings, top-ups, days of credit left, costs and alerts before you run out. No account, no ads, no tracking.">
+<meta name="description" content="Lekky is an Android app for prepaid electricity meters: your balance now, days left, costs and alerts before you run out. No account, no ads, no tracking.">
+<meta name="theme-color" content="#1a1915">
 <meta property="og:title" content="Lekky: prepaid electricity, under control">
-<meta property="og:description" content="Readings, top-ups, costs and alerts before you run out. No account, no ads, no tracking.">
+<meta property="og:description" content="Lekky is an Android app for prepaid electricity meters: your balance now, days left, costs and alerts before you run out. No account, no ads, no tracking.">
 <meta property="og:image" content="https://andrewgawn.org/lekky/share.jpg">
+<meta property="og:url" content="https://andrewgawn.org/lekky/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Andrew Gawn Apps">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://andrewgawn.org/lekky/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-  :root {
-    --bg: #f4ecdb;
-    --bg-2: #ebe0c8;
-    --card: #fffaf0;
-    --text: #2b2620;
-    --muted: #6b6357;
-    --accent: #00796b;
-    --accent-text: #ffffff;
-    --line: #e0d4bb;
-    --glow: rgba(196, 230, 90, 0.45);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c1a16;
-      --bg-2: #24211c;
-      --card: #2a2721;
-      --text: #f2ece0;
-      --muted: #b7ad9c;
-      --accent: #4db6ac;
-      --accent-text: #10201e;
-      --line: #3a362e;
-      --glow: rgba(196, 230, 90, 0.18);
-    }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.55;
-  }
-  a { color: var(--accent); }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-
-  header.hero {
-    background: radial-gradient(ellipse at 22% 40%, var(--glow), transparent 55%), var(--bg-2);
-    border-bottom: 1px solid var(--line);
-  }
-  .hero .wrap {
-    display: flex; align-items: center; gap: 40px;
-    padding-top: 56px; padding-bottom: 56px;
-  }
-  .hero img { width: 168px; height: 168px; border-radius: 36px; flex: none;
-    box-shadow: 0 12px 32px rgba(0,0,0,.18); }
-  .hero h1 { font-size: clamp(44px, 8vw, 72px); line-height: 1; margin: 0 0 10px; letter-spacing: -0.02em; }
-  .hero .tag { font-size: clamp(20px, 3.4vw, 28px); font-weight: 600; margin: 0 0 8px; }
-  .hero .sub { color: var(--muted); margin: 0 0 22px; }
-  .soon {
-    display: inline-block; padding: 12px 20px; border-radius: 999px;
-    background: var(--accent); color: var(--accent-text); font-weight: 600;
-  }
-
-  section { padding: 48px 0; border-bottom: 1px solid var(--line); }
-  section:last-of-type { border-bottom: 0; }
-  h2 { font-size: 28px; margin: 0 0 8px; }
-  .lead { color: var(--muted); margin: 0 0 28px; max-width: 46em; }
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-  .card h3 { margin: 0 0 8px; font-size: 19px; display: flex; align-items: center; gap: 10px; }
-  .card h3 .dot { width: 30px; height: 30px; border-radius: 50%; display: inline-grid; place-items: center;
-    background: var(--accent); color: var(--accent-text); font-size: 16px; flex: none; }
-  .card ul { margin: 0; padding-left: 20px; }
-  .card li { margin: 4px 0; }
-
-  .promise { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-  .promise div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; font-weight: 600; }
-  .promise span { display: block; font-weight: 400; color: var(--muted); font-size: 15px; margin-top: 4px; }
-
-  footer { padding: 32px 0 48px; color: var(--muted); font-size: 15px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
-
-  @media (max-width: 640px) {
-    body { font-size: 16px; }
-    .hero .wrap { flex-direction: column; text-align: center; gap: 24px; padding-top: 40px; padding-bottom: 40px; }
-    .hero img { width: 128px; height: 128px; border-radius: 28px; }
-    .wrap { padding: 0 16px; }
-    section { padding: 36px 0; }
-  }
-
-  .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 16px; margin: 0 -4px; -webkit-overflow-scrolling: touch; }
-  .shots img { flex: none; width: 220px; height: auto; border-radius: 22px; scroll-snap-align: start; border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(0,0,0,.18); background: var(--card); }
-  @media (max-width: 640px) { .shots img { width: 62vw; } }
-  .home-link { max-width: 980px; margin: 0 auto; padding: 14px 20px 0; font-size: 15px; }
-  .home-link a { color: inherit; opacity: .8; text-decoration: none; }
-  .home-link a:hover, .home-link a:focus-visible { opacity: 1; text-decoration: underline; }
-  @media (max-width: 640px) { .home-link { padding: 12px 16px 0; } }
-</style>
+<link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>:root{--accent:#80cbc4;--accent-btn:#80cbc4;--accent-ink:#0f2220;--glow:rgba(128,203,196,.30)}</style>
 </head>
 <body>
-<header class="hero">
-  <nav class="home-link"><a href="../">← Andrew Gawn · all apps</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app-hero">
+  <div class="shapes" aria-hidden="true"><i class="s1"></i><i class="s2"></i></div>
+  <header class="topbar">
   <div class="wrap">
-    <img src="icon.png" alt="Lekky app icon: a glowing light bulb" width="168" height="168">
+    <a class="brand" href="../"><span class="ag-tile" aria-hidden="true">AG</span><span>Andrew Gawn Apps</span></a>
+    <nav class="topnav" aria-label="Apps">
+      <a class="hide-s" href="../lekky/" aria-current="page">Lekky</a>
+      <a class="hide-s" href="../lekkypro/">Lekky Pro</a>
+      <a class="hide-s" href="../roadlimit/">RoadLimit</a>
+      <a class="hide-s" href="mailto:apps@andrewgawn.org">Contact</a>
+      <a class="show-s" href="../#apps">All apps</a>
+    </nav>
+  </div>
+</header>
+
+  <div class="wrap inner">
+    <img class="app-icon" src="icon.png" alt="Lekky app icon: a glowing light bulb" width="184" height="184">
     <div>
       <h1>Lekky</h1>
       <p class="tag">Prepaid electricity, under control</p>
       <p class="sub">An Android app for prepaid (pay-as-you-go) electricity meters. Add your readings and top-ups; Lekky shows how much credit you have now, how long it will last, and what your electricity really costs.</p>
-      <span class="soon">Coming soon to Google Play</span>
+      <div class="actions">
+        <a class="btn" href="mailto:apps@andrewgawn.org?subject=Lekky%20closed%20testing&body=Please%20add%20me%20to%20the%20Lekky%20test.%20My%20Google%20Play%20email%20is%3A%20">Help test Lekky</a>
+        <span class="status testing">In closed testing on Google Play</span>
+      </div>
+      <p class="note">To join the test, email me the Google account you use on Google Play and I'll add you.</p>
     </div>
   </div>
-</header>
+</div>
 
-<main>
-  <section>
+<main id="main">
+  <section class="block">
     <div class="wrap">
-      <h2>Screenshots</h2>
+      <p class="eyebrow">Screenshots</p>
+      <h2>A closer look</h2>
       <div class="shots" tabindex="0" aria-label="Screenshots: scroll sideways for more">
-        <img src="shots/1.jpg" alt="Dashboard: balance, days left, Add Entry and your averages" width="540" height="1110" loading="lazy">
-        <img src="shots/2.jpg" alt="Cost: what next month will cost, from your average and the seasons" width="540" height="1110" loading="lazy">
-        <img src="shots/3.jpg" alt="How a year's cost adds up, from your own readings (dark mode)" width="540" height="1110" loading="lazy">
-        <img src="shots/4.jpg" alt="History: every reading, top-up and gap, with filter and info" width="540" height="1110" loading="lazy">
-        <img src="shots/5.jpg" alt="Validation: spots a mistyped reading and suggests the fix (dark mode)" width="540" height="1110" loading="lazy">
-        <img src="shots/6.jpg" alt="Notifications: time to top up and reading reminders" width="540" height="1110" loading="lazy">
-        <img src="shots/7.jpg" alt="Type of average: recent, 7-day, 30-day, weighted or total" width="540" height="1110" loading="lazy">
-        <img src="shots/8.jpg" alt="Back up: everything in one file you keep (dark mode)" width="540" height="1110" loading="lazy">
+        <figure><div class="phone"><img src="shots/1.jpg" alt="Dashboard: balance, days left and Add Entry" width="540" height="1170" loading="lazy"></div><figcaption>Dashboard: balance, days left and Add Entry</figcaption></figure>
+        <figure><div class="phone"><img src="shots/2.jpg" alt="Top-up statistics: when to top up and when the meter reaches zero" width="540" height="1170" loading="lazy"></div><figcaption>Top-up statistics: when to top up and when the meter reaches zero</figcaption></figure>
+        <figure><div class="phone"><img src="shots/3.jpg" alt="Add Entry: a meter reading or a top-up" width="540" height="1110" loading="lazy"></div><figcaption>Add Entry: a meter reading or a top-up</figcaption></figure>
+        <figure><div class="phone"><img src="shots/4.jpg" alt="Cost: what the next 30 days will cost" width="540" height="1170" loading="lazy"></div><figcaption>Cost: what the next 30 days will cost</figcaption></figure>
+        <figure><div class="phone"><img src="shots/5.jpg" alt="Cost graph: how a year's cost adds up" width="540" height="1170" loading="lazy"></div><figcaption>Cost graph: how a year's cost adds up</figcaption></figure>
+        <figure><div class="phone"><img src="shots/6.jpg" alt="Settings: alerts, averages, region, dates, meter and backup" width="540" height="1170" loading="lazy"></div><figcaption>Settings: alerts, averages, region, dates, meter and backup</figcaption></figure>
       </div>
+      <p class="shots-hint">Scroll sideways for more →</p>
     </div>
   </section>
 
-  <section>
+  <section class="block">
     <div class="wrap">
+      <p class="eyebrow">Features</p>
       <h2>What Lekky does</h2>
       <p class="lead">Everything comes from the readings and top-ups you enter, so the figures are yours, not guesses.</p>
       <div class="grid">
@@ -175,8 +109,9 @@
     </div>
   </section>
 
-  <section>
+  <section class="block">
     <div class="wrap">
+      <p class="eyebrow">Privacy</p>
       <h2>Your data stays yours</h2>
       <p class="lead">Lekky has no servers. What you enter stays on your phone.</p>
       <div class="promise">
@@ -188,19 +123,33 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <h2>Free, with an optional tip</h2>
-      <p class="lead">Lekky is free. If it helps you, you can leave a tip in the app; a tip is a thank-you and unlocks nothing. <a href="../lekkypro/">Lekky Pro</a>, a separate paid app with extra features, is on the way.</p>
-      <p>Questions, bugs or ideas? Email <a href="mailto:apps@andrewgawn.org">apps@andrewgawn.org</a>. I'm a solo developer and reply as soon as I can.</p>
+  <section class="block">
+    <div class="wrap closing">
+      <div>
+        <p class="eyebrow">Price</p>
+        <h2>Free, with an optional tip</h2>
+        <p class="lead">Lekky is free. If it helps you, you can leave a tip in the app; a tip is a thank-you and unlocks nothing. <a href="../lekkypro/">Lekky Pro</a>, a separate paid app with extra features, is on the way.</p>
+        <p>Questions, bugs or ideas? Email <a href="mailto:apps@andrewgawn.org">apps@andrewgawn.org</a>. I'm a solo developer and reply as soon as I can.</p>
+      </div>
+      <div class="actions"><a class="btn ghost" href="privacy/">Privacy policy</a></div>
     </div>
   </section>
 </main>
-
-<footer>
+<footer class="site-footer">
   <div class="wrap">
-    <span>© 2026 <a href="../">Andrew Gawn</a></span>
-    <span><a href="privacy/">Privacy policy</a> · <a href="mailto:apps@andrewgawn.org">Contact</a></span>
+    <div>
+      <a class="brand" href="../"><span class="ag-tile" aria-hidden="true">AG</span><span>Andrew Gawn Apps</span></a>
+      <p style="margin:0">Simple, useful apps for everyday things. No accounts, no ads, no tracking.</p>
+      <p class="small">© 2026 Andrew Gawn Apps</p>
+    </div>
+    <div>
+      <h4>Apps</h4>
+      <ul><li><a href="../lekky/">Lekky</a></li><li><a href="../lekkypro/">Lekky Pro</a></li><li><a href="../roadlimit/">RoadLimit</a></li></ul>
+    </div>
+    <div>
+      <h4>Privacy &amp; contact</h4>
+      <ul><li><a href="../lekky/privacy/">Lekky privacy</a></li><li><a href="../lekkypro/privacy/">Lekky Pro privacy</a></li><li><a href="../roadlimit/privacy/">RoadLimit privacy</a></li><li><a href="mailto:apps@andrewgawn.org">apps@andrewgawn.org</a></li></ul>
+    </div>
   </div>
 </footer>
 </body>

@@ -5,134 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoadLimit: UK speed limits, spoken</title>
 <meta name="description" content="RoadLimit is an Android app that shows the speed limit for the road you're on, anywhere in the UK, and says it when it changes. No account, no ads, no tracking.">
+<meta name="theme-color" content="#1a1915">
 <meta property="og:title" content="RoadLimit: UK speed limits, spoken">
-<meta property="og:description" content="The speed limit for the road you're on, anywhere in the UK, spoken as it changes. No account, no ads, no tracking.">
+<meta property="og:description" content="RoadLimit is an Android app that shows the speed limit for the road you're on, anywhere in the UK, and says it when it changes. No account, no ads, no tracking.">
 <meta property="og:image" content="https://andrewgawn.org/roadlimit/share.jpg">
+<meta property="og:url" content="https://andrewgawn.org/roadlimit/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Andrew Gawn Apps">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://andrewgawn.org/roadlimit/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-  :root {
-    --bg: #f3f4f6;
-    --card: #ffffff;
-    --text: #15191e;
-    --muted: #5b6573;
-    --accent: #c8102e;
-    --accent-text: #ffffff;
-    --line: #dfe3e8;
-    --hero: #0a0e13;
-    --hero-text: #eef2f6;
-    --hero-muted: #a9b5c3;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0f1318;
-      --card: #171c23;
-      --text: #e9eef3;
-      --muted: #9aa7b6;
-      --accent: #ff5a66;
-      --accent-text: #ffffff;
-      --line: #263039;
-      --hero: #0a0e13;
-      --hero-text: #eef2f6;
-      --hero-muted: #a9b5c3;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
-    font-size: 17px; line-height: 1.55;
-  }
-  a { color: var(--accent); }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-
-  header.hero { background: var(--hero); color: var(--hero-text); }
-  .hero .wrap { display: flex; align-items: center; gap: 40px; padding-top: 56px; padding-bottom: 56px; }
-  .hero > .wrap > img { width: 168px; height: 168px; border-radius: 36px; flex: none; box-shadow: 0 0 0 1px #1f2933; }
-  .hero h1 { margin: 0 0 14px; line-height: 0; }
-  /* The RoadLimit name as in the app (About): Barlow, the mark as the "o", red i-dot. */
-  .hero h1 img { width: clamp(240px, 46vw, 400px); height: auto; border-radius: 0; box-shadow: none; }
-  .hero .tag { font-size: clamp(20px, 3.4vw, 28px); font-weight: 600; margin: 0 0 8px; }
-  .hero .sub { color: var(--hero-muted); margin: 0 0 22px; max-width: 34em; }
-  .soon { display: inline-block; padding: 12px 20px; border-radius: 999px; background: #c8102e; color: #fff; font-weight: 600; }
-
-  section { padding: 48px 0; border-bottom: 1px solid var(--line); }
-  section:last-of-type { border-bottom: 0; }
-  h2 { font-size: 28px; margin: 0 0 8px; }
-  .lead { color: var(--muted); margin: 0 0 28px; max-width: 46em; }
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-  .card h3 { margin: 0 0 8px; font-size: 19px; display: flex; align-items: center; gap: 10px; }
-  .card h3 .dot { width: 30px; height: 30px; border-radius: 50%; display: inline-grid; place-items: center;
-    background: var(--accent); color: var(--accent-text); font-size: 15px; font-weight: 700; flex: none; }
-  .card ul { margin: 0; padding-left: 20px; }
-  .card li { margin: 4px 0; }
-
-  .promise { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-  .promise div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; font-weight: 600; }
-  .promise span { display: block; font-weight: 400; color: var(--muted); font-size: 15px; margin-top: 4px; }
-
-  .safety { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--accent);
-    border-radius: 18px; padding: 22px 24px; }
-  .safety p { margin: 0 0 10px; }
-  .safety ul { margin: 0; padding-left: 20px; }
-  .safety li { margin: 4px 0; }
-
-  footer { padding: 32px 0 48px; color: var(--muted); font-size: 15px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
-
-  @media (max-width: 640px) {
-    body { font-size: 16px; }
-    .hero .wrap { flex-direction: column; text-align: center; gap: 24px; padding-top: 40px; padding-bottom: 40px; }
-    .hero .sub { margin-left: auto; margin-right: auto; }
-    .hero > .wrap > img { width: 128px; height: 128px; border-radius: 28px; }
-    .wrap { padding: 0 16px; }
-    section { padding: 36px 0; }
-  }
-
-  .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 16px; margin: 0 -4px; -webkit-overflow-scrolling: touch; }
-  .shots img { flex: none; width: 220px; height: auto; border-radius: 22px; scroll-snap-align: start; border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(0,0,0,.18); background: var(--card); }
-  @media (max-width: 640px) { .shots img { width: 62vw; } }
-  .home-link { max-width: 980px; margin: 0 auto; padding: 14px 20px 0; font-size: 15px; }
-  .home-link a { color: inherit; opacity: .8; text-decoration: none; }
-  .home-link a:hover, .home-link a:focus-visible { opacity: 1; text-decoration: underline; }
-  @media (max-width: 640px) { .home-link { padding: 12px 16px 0; } }
-</style>
+<link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>:root{--accent:#ff6b78;--accent-btn:#c8102e;--accent-ink:#fff;--glow:rgba(200,16,46,.38)}</style>
 </head>
 <body>
-<header class="hero">
-  <nav class="home-link"><a href="../">← Andrew Gawn · all apps</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app-hero">
+  <div class="shapes" aria-hidden="true"><i class="s1"></i><i class="s2"></i></div>
+  <header class="topbar">
   <div class="wrap">
-    <img src="icon.png" alt="RoadLimit app icon: a road inside a red speed limit ring" width="168" height="168">
-    <div>
-      <h1><img src="wordmark.png" alt="RoadLimit" width="880" height="162"></h1>
-      <p class="tag">UK speed limits, spoken</p>
-      <p class="sub">An Android app that shows the speed limit for the road you're on, anywhere in the UK, and tells you when it changes. Set it up before you drive, put the phone in a holder, and leave it.</p>
-      <span class="soon">Coming soon to Google Play</span>
-    </div>
+    <a class="brand" href="../"><span class="ag-tile" aria-hidden="true">AG</span><span>Andrew Gawn Apps</span></a>
+    <nav class="topnav" aria-label="Apps">
+      <a class="hide-s" href="../lekky/">Lekky</a>
+      <a class="hide-s" href="../lekkypro/">Lekky Pro</a>
+      <a class="hide-s" href="../roadlimit/" aria-current="page">RoadLimit</a>
+      <a class="hide-s" href="mailto:apps@andrewgawn.org">Contact</a>
+      <a class="show-s" href="../#apps">All apps</a>
+    </nav>
   </div>
 </header>
 
-<main>
-  <section>
-    <div class="wrap">
-      <h2>Screenshots</h2>
-      <div class="shots" tabindex="0" aria-label="Screenshots: scroll sideways for more">
-        <img src="shots/1.jpg" alt="The speed limit for the road you're on" width="540" height="1170" loading="lazy">
-        <img src="shots/2.jpg" alt="Check recent drives: confirm limits that need a look" width="540" height="1170" loading="lazy">
-        <img src="shots/3.jpg" alt="Driver: licence and vehicle set the limits" width="540" height="1170" loading="lazy">
-        <img src="shots/4.jpg" alt="Alerts: new limits, over the limit, schools nearby" width="540" height="1170" loading="lazy">
-        <img src="shots/5.jpg" alt="Map packs: download the areas you drive" width="540" height="1170" loading="lazy">
+  <div class="wrap inner">
+    <img class="app-icon" src="icon.png" alt="RoadLimit app icon: a road inside a red speed limit ring" width="184" height="184">
+    <div>
+      <h1><img class="wordmark" src="wordmark.png" alt="RoadLimit" width="880" height="162"></h1>
+      <p class="tag">UK speed limits, spoken</p>
+      <p class="sub">An Android app that shows the speed limit for the road you're on, anywhere in the UK, and tells you when it changes. Set it up before you drive, put the phone in a holder, and leave it.</p>
+      <div class="actions">
+        <span class="status soon">Coming soon to Google Play</span>
       </div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <section class="block">
+    <div class="wrap">
+      <p class="eyebrow">Screenshots</p>
+      <h2>A closer look</h2>
+      <div class="shots" tabindex="0" aria-label="Screenshots: scroll sideways for more">
+        <figure><div class="phone"><img src="shots/1.jpg" alt="The speed limit for the road you're on" width="540" height="1170" loading="lazy"></div><figcaption>The speed limit for the road you're on</figcaption></figure>
+        <figure><div class="phone"><img src="shots/2.jpg" alt="Driver: licence and vehicle set the limits" width="540" height="1170" loading="lazy"></div><figcaption>Driver: licence and vehicle set the limits</figcaption></figure>
+        <figure><div class="phone"><img src="shots/3.jpg" alt="Alerts: new limits, over the limit, schools nearby" width="540" height="1170" loading="lazy"></div><figcaption>Alerts: new limits, over the limit, schools nearby</figcaption></figure>
+        <figure><div class="phone"><img src="shots/4.jpg" alt="Map packs: download the areas you drive" width="540" height="1170" loading="lazy"></div><figcaption>Map packs: download the areas you drive</figcaption></figure>
+        <figure><div class="phone"><img src="shots/5.jpg" alt="Check recent drives: confirm limits that need a look" width="540" height="1170" loading="lazy"></div><figcaption>Check recent drives: confirm limits that need a look</figcaption></figure>
+      </div>
+      <p class="shots-hint">Scroll sideways for more →</p>
     </div>
   </section>
 
-  <section>
+  <section class="block">
     <div class="wrap">
+      <p class="eyebrow">Features</p>
       <h2>What RoadLimit does</h2>
       <p class="lead">Speed limits come from OpenStreetMap, the free map made by volunteers. Where the map doesn't say, RoadLimit makes a careful guess and marks it, so you always know which is which.</p>
       <div class="grid">
@@ -174,8 +110,9 @@
     </div>
   </section>
 
-  <section>
+  <section class="block">
     <div class="wrap">
+      <p class="eyebrow">Privacy</p>
       <h2>Private by design</h2>
       <p class="lead">RoadLimit has no servers of its own. Your position stays on your phone.</p>
       <div class="promise">
@@ -187,8 +124,9 @@
     </div>
   </section>
 
-  <section>
+  <section class="block">
     <div class="wrap">
+      <p class="eyebrow">Safety</p>
       <h2>Drive safely</h2>
       <div class="safety">
         <p><strong>RoadLimit is a driving aid. The speed limit is a maximum, not a target.</strong></p>
@@ -201,19 +139,33 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <h2>Free, with an optional tip</h2>
-      <p class="lead">RoadLimit is free, with no adverts. If it helps you, you can leave a tip in the app: it keeps the maps updated every month, and unlocks nothing. RoadLimit Pro is under development.</p>
-      <p>Questions, wrong limits or ideas? Email <a href="mailto:apps@andrewgawn.org">apps@andrewgawn.org</a>. I'm a solo developer and reply as soon as I can.</p>
+  <section class="block">
+    <div class="wrap closing">
+      <div>
+        <p class="eyebrow">Price</p>
+        <h2>Free, with an optional tip</h2>
+        <p class="lead">RoadLimit is free, with no adverts. If it helps you, you can leave a tip in the app: it keeps the maps updated every month, and unlocks nothing.</p>
+        <p>Questions, wrong limits or ideas? Email <a href="mailto:apps@andrewgawn.org">apps@andrewgawn.org</a>. I'm a solo developer and reply as soon as I can.</p>
+      </div>
+      <div class="actions"><a class="btn ghost" href="privacy/">Privacy policy</a></div>
     </div>
   </section>
 </main>
-
-<footer>
+<footer class="site-footer">
   <div class="wrap">
-    <span>© 2026 <a href="../">Andrew Gawn</a> · Speed limit data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)</span>
-    <span><a href="privacy/">Privacy policy</a> · <a href="mailto:apps@andrewgawn.org">Contact</a></span>
+    <div>
+      <a class="brand" href="../"><span class="ag-tile" aria-hidden="true">AG</span><span>Andrew Gawn Apps</span></a>
+      <p style="margin:0">Simple, useful apps for everyday things. No accounts, no ads, no tracking.</p>
+      <p class="small">© 2026 Andrew Gawn Apps · Speed limit data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)</p>
+    </div>
+    <div>
+      <h4>Apps</h4>
+      <ul><li><a href="../lekky/">Lekky</a></li><li><a href="../lekkypro/">Lekky Pro</a></li><li><a href="../roadlimit/">RoadLimit</a></li></ul>
+    </div>
+    <div>
+      <h4>Privacy &amp; contact</h4>
+      <ul><li><a href="../lekky/privacy/">Lekky privacy</a></li><li><a href="../lekkypro/privacy/">Lekky Pro privacy</a></li><li><a href="../roadlimit/privacy/">RoadLimit privacy</a></li><li><a href="mailto:apps@andrewgawn.org">apps@andrewgawn.org</a></li></ul>
+    </div>
   </div>
 </footer>
 </body>

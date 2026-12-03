@@ -4,145 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lekky Pro: prepaid electricity, in more depth</title>
-<meta name="description" content="Lekky Pro is the paid version of Lekky, the Android app for prepaid electricity meters: everything in Lekky plus an At a glance card you choose, a cost graph through all your history, reading the meter from a photo and 16 app styles. One purchase, no subscription, no ads, no tracking.">
+<meta name="description" content="Lekky Pro: everything in Lekky, plus the figures you choose, your whole history on one graph, readings from a photo and 16 app styles. One purchase, no subscription.">
+<meta name="theme-color" content="#1a1915">
 <meta property="og:title" content="Lekky Pro: prepaid electricity, in more depth">
-<meta property="og:description" content="Everything in Lekky, plus At a glance, a cost graph through all your history, photo readings and 16 app styles. One purchase, no subscription.">
+<meta property="og:description" content="Lekky Pro: everything in Lekky, plus the figures you choose, your whole history on one graph, readings from a photo and 16 app styles. One purchase, no subscription.">
 <meta property="og:image" content="https://andrewgawn.org/lekkypro/share.jpg">
+<meta property="og:url" content="https://andrewgawn.org/lekkypro/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Andrew Gawn Apps">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://andrewgawn.org/lekkypro/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-  :root {
-    --bg: #f6f3ea;
-    --card: #fffdf6;
-    --text: #1f2333;
-    --muted: #5d6273;
-    --accent: #8a6a10;
-    --accent-text: #ffffff;
-    --line: #e3dccb;
-    --hero: #16233f;
-    --hero-2: #1f3158;
-    --hero-text: #f4f1e8;
-    --hero-muted: #c3c8d6;
-    --gold: #f2c14e;
-    --gold-text: #1a1400;
-    --glow: rgba(242, 193, 78, 0.32);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #10172a;
-      --card: #18223d;
-      --text: #eef0f6;
-      --muted: #a9b0c3;
-      --accent: #f2c14e;
-      --accent-text: #1a1400;
-      --line: #2a3556;
-      --hero: #0b1122;
-      --hero-2: #16213f;
-      --glow: rgba(242, 193, 78, 0.20);
-    }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.55;
-  }
-  a { color: var(--accent); }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-
-  header.hero {
-    background: radial-gradient(ellipse at 22% 40%, var(--glow), transparent 55%),
-                linear-gradient(160deg, var(--hero-2), var(--hero));
-    color: var(--hero-text);
-  }
-  .hero .wrap {
-    display: flex; align-items: center; gap: 40px;
-    padding-top: 56px; padding-bottom: 56px;
-  }
-  .hero img { width: 168px; height: 168px; border-radius: 36px; flex: none;
-    box-shadow: 0 12px 36px rgba(0,0,0,.35); }
-  .hero h1 { font-size: clamp(44px, 8vw, 72px); line-height: 1; margin: 0 0 10px; letter-spacing: -0.02em; }
-  .hero h1 span { color: var(--gold); }
-  .hero .tag { font-size: clamp(20px, 3.4vw, 28px); font-weight: 600; margin: 0 0 8px; }
-  .hero .sub { color: var(--hero-muted); margin: 0 0 22px; }
-  .soon {
-    display: inline-block; padding: 12px 20px; border-radius: 999px;
-    background: var(--gold); color: var(--gold-text); font-weight: 600;
-  }
-
-  section { padding: 48px 0; border-bottom: 1px solid var(--line); }
-  section:last-of-type { border-bottom: 0; }
-  h2 { font-size: 28px; margin: 0 0 8px; }
-  .lead { color: var(--muted); margin: 0 0 28px; max-width: 46em; }
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-  .card h3 { margin: 0 0 8px; font-size: 19px; display: flex; align-items: center; gap: 10px; }
-  .card h3 .dot { width: 30px; height: 30px; border-radius: 50%; display: inline-grid; place-items: center;
-    background: var(--hero); color: var(--gold); font-size: 16px; flex: none; }
-  .card p { margin: 0; color: var(--muted); }
-  .card ul { margin: 0; padding-left: 20px; }
-  .card li { margin: 4px 0; }
-
-  .promise { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-  .promise div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; font-weight: 600; }
-  .promise span { display: block; font-weight: 400; color: var(--muted); font-size: 15px; margin-top: 4px; }
-
-  footer { padding: 32px 0 48px; color: var(--muted); font-size: 15px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
-
-  @media (max-width: 640px) {
-    body { font-size: 16px; }
-    .hero .wrap { flex-direction: column; text-align: center; gap: 24px; padding-top: 40px; padding-bottom: 40px; }
-    .hero img { width: 128px; height: 128px; border-radius: 28px; }
-    .wrap { padding: 0 16px; }
-    section { padding: 36px 0; }
-  }
-
-  .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 16px; margin: 0 -4px; -webkit-overflow-scrolling: touch; }
-  .shots img { flex: none; width: 220px; height: auto; border-radius: 22px; scroll-snap-align: start; border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(0,0,0,.18); background: var(--card); }
-  @media (max-width: 640px) { .shots img { width: 62vw; } }
-  .home-link { max-width: 980px; margin: 0 auto; padding: 14px 20px 0; font-size: 15px; }
-  .home-link a { color: inherit; opacity: .8; text-decoration: none; }
-  .home-link a:hover, .home-link a:focus-visible { opacity: 1; text-decoration: underline; }
-  @media (max-width: 640px) { .home-link { padding: 12px 16px 0; } }
-</style>
+<link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>:root{--accent:#f2c14e;--accent-btn:#f2c14e;--accent-ink:#1a1400;--glow:rgba(242,193,78,.28)}</style>
 </head>
 <body>
-<header class="hero">
-  <nav class="home-link"><a href="../">← Andrew Gawn · all apps</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app-hero">
+  <div class="shapes" aria-hidden="true"><i class="s1"></i><i class="s2"></i></div>
+  <header class="topbar">
   <div class="wrap">
-    <img src="icon.png" alt="Lekky Pro app icon: a light bulb with a gold top" width="168" height="168">
-    <div>
-      <h1>Lekky <span>Pro</span></h1>
-      <p class="tag">Prepaid electricity, in more depth</p>
-      <p class="sub">Everything in <a href="../lekky/" style="color:var(--gold)">Lekky</a>, the app for prepaid (pay-as-you-go) electricity meters, plus the figures you choose, your whole history on one graph, readings from a photo and 16 app styles.</p>
-      <span class="soon">Coming soon to Google Play</span>
-    </div>
+    <a class="brand" href="../"><span class="ag-tile" aria-hidden="true">AG</span><span>Andrew Gawn Apps</span></a>
+    <nav class="topnav" aria-label="Apps">
+      <a class="hide-s" href="../lekky/">Lekky</a>
+      <a class="hide-s" href="../lekkypro/" aria-current="page">Lekky Pro</a>
+      <a class="hide-s" href="../roadlimit/">RoadLimit</a>
+      <a class="hide-s" href="mailto:apps@andrewgawn.org">Contact</a>
+      <a class="show-s" href="../#apps">All apps</a>
+    </nav>
   </div>
 </header>
 
-<main>
-  <!-- Screenshots: add shots/1.jpg … shots/8.jpg (540 px wide, from the Play
-       screenshots) and uncomment.
-  <section>
-    <div class="wrap">
-      <h2>Screenshots</h2>
-      <div class="shots" tabindex="0" aria-label="Screenshots: scroll sideways for more">
-        <img src="shots/1.jpg" alt="Dashboard with the At a glance card" width="540" height="1170" loading="lazy">
+  <div class="wrap inner">
+    <img class="app-icon" src="icon.png" alt="Lekky Pro app icon: a light bulb with a gold top" width="184" height="184">
+    <div>
+      <h1>Lekky <span class="pro">Pro</span></h1>
+      <p class="tag">Prepaid electricity, in more depth</p>
+      <p class="sub">Everything in <a href="../lekky/">Lekky</a>, the app for prepaid (pay-as-you-go) electricity meters, plus the figures you choose, your whole history on one graph, readings from a photo and 16 app styles.</p>
+      <div class="actions">
+        <span class="status soon">Coming soon to Google Play</span>
       </div>
     </div>
-  </section>
-  -->
+  </div>
+</div>
 
-  <section>
+<main id="main">
+  <!-- Screenshots: add shots/1.jpg … shots/8.jpg (540 px wide, from the Play
+       screenshots) and copy the Screenshots section from ../lekky/index.html. -->
+
+  <section class="block">
     <div class="wrap">
+      <p class="eyebrow">Features</p>
       <h2>What Pro adds</h2>
       <p class="lead">The same careful figures as Lekky, from your own readings and top-ups, with more ways to see them.</p>
       <div class="grid">
@@ -166,8 +80,9 @@
     </div>
   </section>
 
-  <section>
+  <section class="block">
     <div class="wrap">
+      <p class="eyebrow">Included</p>
       <h2>And everything in Lekky</h2>
       <p class="lead">Balance now and days left, low balance and top-up alerts, reading reminders with quiet hours, past and future costs, Validation that catches mistakes, backup to a file, 8 languages and 111 currencies. <a href="../lekky/">See Lekky</a>.</p>
       <div class="promise">
@@ -179,19 +94,33 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <h2>Moving from Lekky</h2>
-      <p class="lead">Already using Lekky? Back up in Lekky (Settings › Backup &amp; restore › Back up), then restore that file in Lekky Pro. Your readings, top-ups and settings come across.</p>
-      <p>Questions, bugs or ideas? Email <a href="mailto:apps@andrewgawn.org">apps@andrewgawn.org</a>. I'm a solo developer and reply as soon as I can.</p>
+  <section class="block">
+    <div class="wrap closing">
+      <div>
+        <p class="eyebrow">Switching</p>
+        <h2>Moving from Lekky</h2>
+        <p class="lead">Already using Lekky? Back up in Lekky (Settings › Backup &amp; restore › Back up), then restore that file in Lekky Pro. Your readings, top-ups and settings come across.</p>
+        <p>Questions, bugs or ideas? Email <a href="mailto:apps@andrewgawn.org">apps@andrewgawn.org</a>. I'm a solo developer and reply as soon as I can.</p>
+      </div>
+      <div class="actions"><a class="btn ghost" href="privacy/">Privacy policy</a></div>
     </div>
   </section>
 </main>
-
-<footer>
+<footer class="site-footer">
   <div class="wrap">
-    <span>© 2026 <a href="../">Andrew Gawn</a></span>
-    <span><a href="privacy/">Privacy policy</a> · <a href="mailto:apps@andrewgawn.org">Contact</a></span>
+    <div>
+      <a class="brand" href="../"><span class="ag-tile" aria-hidden="true">AG</span><span>Andrew Gawn Apps</span></a>
+      <p style="margin:0">Simple, useful apps for everyday things. No accounts, no ads, no tracking.</p>
+      <p class="small">© 2026 Andrew Gawn Apps</p>
+    </div>
+    <div>
+      <h4>Apps</h4>
+      <ul><li><a href="../lekky/">Lekky</a></li><li><a href="../lekkypro/">Lekky Pro</a></li><li><a href="../roadlimit/">RoadLimit</a></li></ul>
+    </div>
+    <div>
+      <h4>Privacy &amp; contact</h4>
+      <ul><li><a href="../lekky/privacy/">Lekky privacy</a></li><li><a href="../lekkypro/privacy/">Lekky Pro privacy</a></li><li><a href="../roadlimit/privacy/">RoadLimit privacy</a></li><li><a href="mailto:apps@andrewgawn.org">apps@andrewgawn.org</a></li></ul>
+    </div>
   </div>
 </footer>
 </body>
