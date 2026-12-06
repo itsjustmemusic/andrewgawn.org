@@ -19,8 +19,11 @@
 <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <style>:root{--accent:#ffc933;--accent-btn:#f5b400;--accent-ink:#14110a;--glow:rgba(245,180,0,.26)}</style>
-<style>.pro-badge{display:inline-block;background:#f5b400;color:#14110a;font-weight:700;font-size:clamp(26px,4vw,40px);line-height:1;padding:.18em .42em;border-radius:.28em;margin-top:14px;letter-spacing:.01em}
-.app-hero h1 img.wordmark{margin-bottom:0}</style>
+<style>
+.app-hero h1.rlp{--w:clamp(240px,42vw,420px);display:flex;flex-wrap:wrap;align-items:center;gap:12px calc(var(--w)*.055)}
+.app-hero h1.rlp img.wordmark{width:var(--w)}
+.pro-badge{display:inline-block;background:#f5b400;color:#14110a;font-weight:700;font-size:calc(var(--w)*.085);line-height:1;padding:.17em .5em;border-radius:.22em;letter-spacing:.01em}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +45,7 @@
   <div class="wrap inner">
     <img class="app-icon" src="icon.png" alt="RoadLimit Pro app icon: a road inside a red speed limit ring, with a yellow PRO badge" width="184" height="184">
     <div>
-      <h1><img class="wordmark" src="../roadlimit/wordmark.png" alt="RoadLimit" width="880" height="162"><span class="pro-badge">PRO</span></h1>
+      <h1 class="rlp"><img class="wordmark" src="../roadlimit/wordmark.png" alt="RoadLimit" width="880" height="162"><span class="pro-badge">PRO</span></h1>
       <p class="tag">The limit for your vehicle</p>
       <p class="sub">RoadLimit Pro shows the speed limit for the road you're driving on, anywhere in the UK, for the vehicle you drive, and tells you when it changes. Set it up before you drive, put the phone in a holder, and leave it: everything works hands-free.</p>
       <div class="actions">
